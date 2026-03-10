@@ -181,11 +181,11 @@ def base_layout(title="", h=400, xcat=None, **kw):
         font=dict(color=MUTED, size=12),
         margin=dict(l=50, r=30, t=55, b=60), height=h,
         legend=dict(font=dict(color=WHITE, size=11)),
-        xaxis=dict(gridcolor="#1a3c2a", zerolinecolor="#2a5a45",
-                    type="category"),
+        xaxis=dict(gridcolor="#1a3c2a", zerolinecolor="#2a5a45"),
         yaxis=dict(gridcolor="#1a3c2a", zerolinecolor="#2a5a45"),
     )
     if xcat is not None:
+        d["xaxis"]["type"] = "category"
         d["xaxis"]["categoryorder"] = "array"
         d["xaxis"]["categoryarray"] = xcat
     d.update(kw)
